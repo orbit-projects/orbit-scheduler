@@ -38,3 +38,29 @@ multi-process coordination.
 Follow the repository contribution guide, governance, code of conduct, and security policy. Update
 API docstrings and operations guidance whenever lifecycle or timing behavior changes. Report local
 checks separately from hosted CI and application deployment validation.
+
+## Release readiness
+
+Before publishing, align the alpha version in `pyproject.toml`, `CHANGELOG.md`, and release notes.
+Inspect the wheel and source distribution for the scheduler API, license, typing marker, and
+dependency metadata; keep the package provider neutral and lightweight. Verify clean installation
+on CPython 3.11–3.14 and compare hosted CI with the declared support range.
+
+Review timing and lifecycle changes against the README. Confirm jobs are registered before startup,
+each callback runs alone, and the full interval begins after callback completion. Preserve bounded
+registration and global callback concurrency, without adding an implicit catch-up queue. Verify
+shutdown stops future runs, honors the documented grace-period semantics, cancels remaining tasks,
+and observes tasks whose callback suppresses cancellation. Check startup/close and callback failure
+races, and keep failure records limited to safe metadata without exception messages or tracebacks.
+
+Keep process-local limits explicit: schedules and state disappear at restart, and multiple
+application workers each run their own copy. Do not imply cron/time-zone support, persistence,
+leader election, distributed locking, retry, durable delivery, or exactly-once execution. If a
+feature changes those boundaries, coordinate it with a separately designed durable backend rather
+than describing the in-process scheduler as a distributed service.
+
+Separate local coroutine tests and hosted CI from deployment evidence. App-level validation should
+record process count, scheduler startup/close integration, configured grace period, callback
+cancellation behavior, and monitoring/log redaction. No external scheduler or distributed
+coordination behavior can be established by this package's unit tests; state those limits in release
+notes.
