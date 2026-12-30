@@ -4,11 +4,7 @@
 interval jobs. It is separate from Orbit Core, whose lifecycle and request timeouts continue to
 govern the application. The package supports Python 3.11 through 3.14 and is alpha.
 
-From the Orbit workspace root, install the package with:
-
-```bash
-python -m pip install -e ./orbit-scheduler
-```
+Install the package from the Python package source configured for your application.
 
 ## Fixed-delay interval jobs
 

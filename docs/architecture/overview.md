@@ -59,9 +59,7 @@ election, distributed lock, retry/backoff, timezone or cron rule, misfire policy
 or exactly-once guarantee. Use a durable task platform when execution must survive restarts or be
 coordinated across replicas.
 
-## Source layout and status
+## Runtime and API stability
 
-- `src/orbit_scheduler/scheduler.py`: lifecycle, bounded interval execution, reporting, and cleanup.
-- `src/orbit_scheduler/__init__.py`: supported public imports.
-
-The package declares Python `>=3.11,<3.15`, no runtime dependencies, and alpha compatibility.
+The scheduler supports Python 3.11 through 3.14, has no runtime dependencies, and has an alpha
+API that may change.
